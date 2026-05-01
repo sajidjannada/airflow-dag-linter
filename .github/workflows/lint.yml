@@ -1,0 +1,34 @@
+name: DAG Lint CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.10"
+
+      - name: Install dag-linter
+        run: pip install -e .
+
+      - name: Run linter on examples
+        run: |
+          echo "--- Linting good_dag.py (should PASS) ---"
+          dag-lint examples/good_dag.py
+
+          echo "--- Linting bad_dag.py (should FAIL and show errors) ---"
+          dag-lint examples/bad_dag.py || true
+          # || true means: even if bad_dag fails, dont fail the CI job
+          # We want CI to SHOW the errors but not block on example files
+          # In real usage you would remove || true and point at your real dags/ folder

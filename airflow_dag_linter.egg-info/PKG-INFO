@@ -1,0 +1,25 @@
+Metadata-Version: 2.4
+Name: airflow-dag-linter
+Version: 1.0.0
+Summary: Static analysis tool that catches common Airflow DAG mistakes before they hit production
+Home-page: https://github.com/sajidjannada/airflow-dag-linter
+Author: Sajid Jannada
+Author-email: sajid.jannada@gmail.com
+Classifier: Programming Language :: Python :: 3
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Operating System :: OS Independent
+Classifier: Topic :: Software Development :: Quality Assurance
+Requires-Python: >=3.8
+Description-Content-Type: text/markdown
+Dynamic: author
+Dynamic: author-email
+Dynamic: classifier
+Dynamic: description
+Dynamic: description-content-type
+Dynamic: home-page
+Dynamic: requires-python
+Dynamic: summary
+
+# airflow-dag-linter
+Static analysis tool that catches common Airflow DAG mistakes before they hit production. Runs in CI via GitHub Actions.
+ss

@@ -1,0 +1,2 @@
+[console_scripts]
+dag-lint = dag_linter.cli:main
